@@ -8,12 +8,33 @@ const DATA_DIR = path.join(__dirname, '..', 'data');
 const DATA_FILE = path.join(DATA_DIR, 'tarefas.json');
 
 /**
+ * Lê URL e chave do Supabase aceitando tanto nomes manuais (.env) quanto os
+ * nomes criados automaticamente pela integração oficial Supabase + Vercel.
+ */
+function getSupabaseEnv() {
+  const url = (
+    process.env.SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    ''
+  ).trim();
+
+  const key = (
+    process.env.SUPABASE_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    ''
+  ).trim();
+
+  return { url, key };
+}
+
+/**
  * Verifica se as variáveis de ambiente do Supabase estão preenchidas
  * com valores reais (não vazios e não placeholders).
  */
 function temConfiguracaoSupabase() {
-  const url = (process.env.SUPABASE_URL || '').trim();
-  const key = (process.env.SUPABASE_KEY || '').trim();
+  const { url, key } = getSupabaseEnv();
 
   if (!url || !key) {
     return false;
@@ -30,10 +51,8 @@ let supabaseClient = null;
 
 function getSupabaseClient() {
   if (!supabaseClient) {
-    supabaseClient = createClient(
-      process.env.SUPABASE_URL.trim(),
-      process.env.SUPABASE_KEY.trim()
-    );
+    const { url, key } = getSupabaseEnv();
+    supabaseClient = createClient(url, key);
   }
   return supabaseClient;
 }
