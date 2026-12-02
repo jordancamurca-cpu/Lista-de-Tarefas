@@ -6,7 +6,7 @@
 //   pela URL gerada do seu Back-end na Vercel.
 // ============================================================================
 const URL_API_LOCAL = 'http://localhost:3000/api/tarefas';
-const URL_API_PRODUCAO = 'https://SEU-BACKEND.vercel.app/api/tarefas';
+const URL_API_PRODUCAO = 'https://lista-de-tarefas-ep4o.vercel.app/api/tarefas';
 
 const ehAmbienteLocal =
   window.location.protocol === 'file:' ||

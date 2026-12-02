@@ -26,3 +26,9 @@ CREATE TABLE IF NOT EXISTS public.tarefas (
   -- Data e hora em que a tarefa foi criada
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Libera acesso à tabela tarefas pela API do Supabase para o Back-end
+ALTER TABLE public.tarefas DISABLE ROW LEVEL SECURITY;
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON TABLE public.tarefas TO anon, authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
