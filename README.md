@@ -25,12 +25,15 @@ Projeto criado seguindo as regras do roteiro de aula Full Stack: uma aplicação
 
 ## 2. Como rodar no local agora
 
+A partir da pasta raiz do projeto, siga os dois passos abaixo.
+
 ### Passo A — Subir o Back-end
 
 Abra o terminal e execute:
 
 ```bash
-cd /Users/mariocosta/.gemini/antigravity/scratch/lista-de-tarefas/backend
+cd backend
+npm install
 npm start
 ```
 
@@ -38,10 +41,10 @@ Se der tudo certo, o servidor vai rodar em `http://localhost:3000` e a rota da A
 
 ### Passo B — Abrir o Front-end
 
-Você pode abrir o arquivo diretamente no navegador ou subir um servidor estático simples em outro terminal:
+Você pode abrir o arquivo diretamente no navegador ou subir um servidor estático simples em outro terminal (a partir da raiz do projeto):
 
 ```bash
-cd /Users/mariocosta/.gemini/antigravity/scratch/lista-de-tarefas/frontend
+cd frontend
 npx serve .
 ```
 
