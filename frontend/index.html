@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Tarefas — Full Stack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="cabecalho">
+      <div class="cabecalho-topo">
+        <div>
+          <h1>Lista de Tarefas</h1>
+          <p class="subtitulo">Organize suas atividades com cadastro, edição, conclusão e exclusão.</p>
+        </div>
+        <div id="api-status" class="api-status api-status--carregando" aria-live="polite">
+          <span class="api-status-ponto" aria-hidden="true"></span>
+          <span class="api-status-texto">Conectando à API...</span>
+        </div>
+      </div>
+
+      <div class="contadores" aria-label="Resumo das tarefas">
+        <div class="contador-card">
+          <span class="contador-rotulo">Total</span>
+          <strong id="count-total" class="contador-valor">0</strong>
+        </div>
+        <div class="contador-card">
+          <span class="contador-rotulo">Pendentes</span>
+          <strong id="count-pendentes" class="contador-valor">0</strong>
+        </div>
+        <div class="contador-card contador-card--concluidas">
+          <span class="contador-rotulo">Concluídas</span>
+          <strong id="count-concluidas" class="contador-valor">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Formulário de cadastro (POST) -->
+      <section class="cartao" aria-labelledby="titulo-form">
+        <h2 id="titulo-form" class="secao-titulo">Nova tarefa</h2>
+        <form id="form-tarefa" class="formulario">
+          <div class="campo">
+            <label for="titulo">Título <span class="obrigatorio">*</span></label>
+            <input
+              type="text"
+              id="titulo"
+              name="titulo"
+              placeholder="Ex.: Estudar Node.js e Express"
+              maxlength="120"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="descricao">Descrição (opcional)</label>
+            <textarea
+              id="descricao"
+              name="descricao"
+              rows="3"
+              placeholder="Adicione detalhes sobre o que precisa ser feito..."
+              maxlength="500"
+            ></textarea>
+          </div>
+
+          <div class="acoes-formulario">
+            <button type="submit" id="btn-adicionar" class="btn btn-primario">
+              Adicionar tarefa
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filtros e lista de tarefas (GET, PUT, DELETE) -->
+      <section class="cartao" aria-labelledby="titulo-lista">
+        <div class="lista-cabecalho">
+          <h2 id="titulo-lista" class="secao-titulo">Suas tarefas</h2>
+          <div class="filtros" role="group" aria-label="Filtrar tarefas">
+            <button type="button" class="btn-filtro ativo" data-filtro="todas">Todas</button>
+            <button type="button" class="btn-filtro" data-filtro="pendentes">Pendentes</button>
+            <button type="button" class="btn-filtro" data-filtro="concluidas">Concluídas</button>
+          </div>
+        </div>
+
+        <div id="estado-lista" class="estado-lista" hidden></div>
+        <ul id="lista-tarefas" class="lista-tarefas"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de Edição (PUT) -->
+  <div id="modal-edicao" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-edicao-titulo">
+    <div class="modal">
+      <div class="modal-cabecalho">
+        <h2 id="modal-edicao-titulo">Editar tarefa</h2>
+        <button type="button" id="btn-fechar-edicao" class="btn-icone" aria-label="Fechar janela">✕</button>
+      </div>
+      <form id="form-edicao" class="formulario">
+        <div class="campo">
+          <label for="edit-titulo">Título <span class="obrigatorio">*</span></label>
+          <input type="text" id="edit-titulo" maxlength="120" required />
+        </div>
+        <div class="campo">
+          <label for="edit-descricao">Descrição</label>
+          <textarea id="edit-descricao" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="modal-acoes">
+          <button type="button" id="btn-cancelar-edicao" class="btn btn-secundario">Cancelar</button>
+          <button type="submit" id="btn-salvar-edicao" class="btn btn-primario">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação de Exclusão (DELETE) -->
+  <div id="modal-exclusao" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-exclusao-titulo">
+    <div class="modal modal--pequeno">
+      <div class="modal-cabecalho">
+        <h2 id="modal-exclusao-titulo">Excluir tarefa</h2>
+        <button type="button" id="btn-fechar-exclusao" class="btn-icone" aria-label="Fechar janela">✕</button>
+      </div>
+      <p class="modal-texto">
+        Tem certeza que deseja excluir a tarefa <strong id="exclusao-nome-tarefa"></strong>? Esta ação não pode ser desfeita.
+      </p>
+      <div class="modal-acoes">
+        <button type="button" id="btn-cancelar-exclusao" class="btn btn-secundario">Cancelar</button>
+        <button type="button" id="btn-confirmar-exclusao" class="btn btn-perigo">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificações (Toast) -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
